@@ -1,0 +1,31 @@
+{
+  "family": "todo-task",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "networkMode": "awsvpc",
+  "executionRoleArn": "arn:aws:iam::229811873727:role/ecsTaskExecutionRole",
+  "containerDefinitions": [
+    {
+      "name": "todo-app",
+      "image": "229811873727.dkr.ecr.us-east-1.amazonaws.com/todo-app:latest",
+      "portMappings": [
+        { "containerPort": 3000, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "MYSQL_HOST", "value": "todoapp-mysql.cq9iqcmmm1aj.us-east-1.rds.amazonaws.com" },
+        { "name": "MYSQL_USER", "value": "todo_user" },
+        { "name": "MYSQL_PASSWORD", "value": "TodoPass123!" },
+        { "name": "MYSQL_DB", "value": "todoapp" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/todo",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "todo"
+        }
+      }
+    }
+  ]
+}

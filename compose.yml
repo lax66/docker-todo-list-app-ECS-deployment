@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  todo-app:
+    image: 229811873727.dkr.ecr.us-east-1.amazonaws.com/todo-app:latest
+    container_name: todo-app
+    ports:
+      - "3000:3000"
+    environment:
+      MYSQL_HOST: <RDS_endpoint>
+      MYSQL_USER: todo_user
+      MYSQL_PASSWORD: TodoPass123!
+      MYSQL_DB: todoapp
+    restart: always
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
